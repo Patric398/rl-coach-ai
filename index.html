@@ -126,7 +126,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
 <section class="screen" id="multiplayerPanel" hidden>
   <p class="eyebrow">Team training</p>
   <h1>Bring your team.<br>Challenge the bots.</h1>
-  <p class="lead">Build a 2v2 or 3v3 lineup for local play. Player search and online accounts need a shared matchmaking service, which is not connected yet.</p>
+  <p class="lead">Set up a 2v2 or 3v3 team match with your friends. The host loads RL COACH AI bots into an open Rocket League LAN match.</p>
   <div class="grid">
     <section class="card" aria-labelledby="multiSetupTitle">
       <h2 id="multiSetupTitle">Multiplayer setup</h2>
@@ -141,7 +141,22 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
         <input id="friendUsername" type="text" maxlength="18" autocomplete="off" placeholder="Friend's username">
         <button class="secondary" id="findFriend" type="button">Search</button>
       </div>
-      <div class="note" id="friendNote">Online search is not connected yet. For a remote teammate, use a Rocket League private match with Rocket Plugin or RocketHost; the host starts the bots.</div>
+      <div class="note" id="friendNote">Online account and username search are not connected yet. For now, invite your friend through your usual chat app.</div>
+      <div class="note">
+        <strong>What to install</strong>
+        <ul>
+          <li><strong>Everyone:</strong> Rocket League for PC, Radmin VPN, BakkesMod, and Rocket Plugin.</li>
+          <li><strong>Host only:</strong> the RL COACH AI Windows app and RLBot v5.</li>
+        </ul>
+        <strong>Quick setup</strong>
+        <ol>
+          <li>The host creates a Radmin VPN network and privately shares its name and password with the friends joining.</li>
+          <li>Everyone joins that Radmin network. The host opens Rocket League, then creates a LAN match using Rocket Plugin.</li>
+          <li>Friends join the host's LAN match through Rocket Plugin.</li>
+          <li>After everyone is in the match, the host opens RL COACH AI and clicks “Load bots into open match”.</li>
+        </ol>
+        <a href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/" target="_blank" rel="noreferrer">See the official RLBot LAN guide</a>
+      </div>
       <div class="row">
         <div>
           <label class="label" for="multiMode">Match size</label>
@@ -162,8 +177,6 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
           <select id="multiArena"></select>
         </div>
       </div>
-      <label class="label" for="multiLauncher">Rocket League launcher</label>
-      <select id="multiLauncher"><option value="Epic">Epic Games</option><option value="Steam">Steam</option></select>
     </section>
     <aside class="card summary" aria-labelledby="multiSummaryTitle">
       <h2 id="multiSummaryTitle">Your team match</h2>
@@ -178,11 +191,11 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
         <div class="stat"><b id="multiArenaStat">DFH Stadium</b><small>arena</small></div>
         <div class="stat"><b id="multiUserStat">Player</b><small>your username</small></div>
       </div>
-      <button id="multiStart" type="button">Start team match</button>
-      <div class="status" id="multiStatus" aria-live="polite">Choose a lineup and start the local match.</div>
+      <button id="multiStart" type="button">Load bots into open match</button>
+      <div class="status" id="multiStatus" aria-live="polite">Open a Rocket Plugin LAN match first, then load the bots here.</div>
     </aside>
   </div>
-  <div class="foot"><strong>Online accounts and username search are not active yet.</strong> Multiplayer presets can start a local RLBot match. For a friend joining from another PC, use a Rocket League private match and a supported hosting method; RL COACH AI does not create online rooms yet.</div>
+  <div class="foot"><strong>Online accounts and username search are still being built.</strong> RL COACH AI loads bots into a Rocket Plugin LAN match that the host has already opened; it does not create Rocket League rooms.</div>
 </section>
 <section class="card creator" aria-labelledby="creatorTitle">
   <h2 id="creatorTitle">Creator</h2>
@@ -350,13 +363,13 @@ const multiArena=document.querySelector('#multiArena');
 const multiUsername=document.querySelector('#multiUsername');
 const lineups={
   '2v2':[
-    {id:'duo_vs_bots',label:'You + teammate vs. two bots',caption:'You and a teammate vs. two bots'},
+    {id:'duo_vs_bots',label:'You + friend vs. two bots',caption:'You and a friend vs. two bots'},
     {id:'bot_partners',label:'You + bot vs. friend + bot',caption:'You + a bot vs. a friend + a bot'}
   ],
   '3v3':[
-    {id:'duo_vs_bots',label:'Two players + bot vs. three bots',caption:'Two players + a bot vs. three bots'},
+    {id:'duo_vs_bots',label:'You + friend + bot vs. three bots',caption:'You, a friend, and a bot vs. three bots'},
     {id:'bot_partners',label:'You + two bots vs. friend + two bots',caption:'You + two bots vs. a friend + two bots'},
-    {id:'trio_vs_bots',label:'Three players vs. three bots',caption:'You and two teammates vs. three bots'}
+    {id:'trio_vs_bots',label:'You + two friends vs. three bots',caption:'You and two friends vs. three bots'}
   ]
 };
 for(const rank of ranks)multiBotRank.add(new Option(rank,rank,rank==='Gold II',rank==='Gold II'));
@@ -395,20 +408,20 @@ document.querySelector('#findFriend').addEventListener('click',()=>{
   document.querySelector('#friendNote').textContent=friend?'Searching players needs the online account and matchmaking service, which is not connected yet.':'Enter your friend’s username. Online search will be available after the matchmaking service is connected.';
 });
 function multiConfig(){
-  return {app:'RL COACH AI',gameType:'multiplayer',mode:multiMode.value,lineup:multiLineup.value,playerName:multiUsername.value.trim()||'Player',botRank:multiBotRank.value,botRankIndex:ranks.indexOf(multiBotRank.value),map:multiArena.value,launcher:document.querySelector('#multiLauncher').value};
+  return {app:'RL COACH AI',gameType:'multiplayer',networkMatch:true,mode:multiMode.value,lineup:multiLineup.value,playerName:multiUsername.value.trim()||'Player',botRank:multiBotRank.value,botRankIndex:ranks.indexOf(multiBotRank.value),map:multiArena.value,launcher:'NoLaunch'};
 }
 document.querySelector('#multiStart').addEventListener('click',async()=>{
   const button=document.querySelector('#multiStart');
   const status=document.querySelector('#multiStatus');
   if(!isLocalApp){status.textContent='This is the public preview. Extract the Windows app and open “Start RL COACH AI.bat”. Use the local page opened by the launcher to start Rocket League.';return;}
   button.disabled=true;
-  status.textContent='Starting your local team match…';
+  status.textContent='Loading team bots into the open Rocket League match…';
   try{
     const response=await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(multiConfig())});
     const result=await response.json();
     if(!response.ok)throw new Error(result.error||'Match start failed.');
     status.textContent=result.message||'Team match started.';
-  }catch(error){status.textContent='Could not start the team match: '+error.message+' Check the launcher and RLBot v5.';}
+  }catch(error){status.textContent='Could not load the bots: '+error.message+' Check that Rocket League is already in a Rocket Plugin LAN match and that the host has RLBot v5 installed.';}
   finally{button.disabled=false;}
 });
 updateMultiLineups();
