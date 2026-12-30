@@ -126,7 +126,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
 <section class="screen" id="multiplayerPanel" hidden>
   <p class="eyebrow">Team training</p>
   <h1>Bring your team.<br>Challenge the bots.</h1>
-  <p class="lead">Play with bots from your RLBot v5 GUI in a local split-screen match. Invite a friend through Parsec; Rocket League runs on the host PC.</p>
+  <p class="lead">Play from two separate PCs with the bots installed on your PC. Host a direct Rocket Plugin match and invite your friend using your public IP and port 7777. No VPN is needed.</p>
   <div class="grid">
     <section class="card" aria-labelledby="multiSetupTitle">
       <h2 id="multiSetupTitle">Multiplayer setup</h2>
@@ -141,23 +141,24 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
         <input id="friendUsername" type="text" maxlength="18" autocomplete="off" placeholder="Friend's username">
         <button class="secondary" id="findFriend" type="button">Search</button>
       </div>
-      <div class="note" id="friendNote">Username search is not connected yet. Invite your friend to your Parsec room.</div>
+      <div class="note" id="friendNote">Username search is not connected yet. Share your public IP and port 7777 directly with your friend.</div>
       <div class="note">
         <strong>What to install</strong>
         <ul>
-          <li><strong>Everyone:</strong> Parsec and Rocket League for PC.</li>
-          <li><strong>Host:</strong> RLBot v5 GUI and the bots you want to use in its local bot list.</li>
-          <li><strong>Friend:</strong> joins the host's local game through Parsec; no RLBot install is needed.</li>
+          <li><strong>Both PCs:</strong> Rocket League for PC, BakkesMod, and the Rocket Plugin.</li>
+          <li><strong>Host:</strong> RLBot v5 GUI, your local bots, and router port forwarding for port 7777.</li>
+          <li><strong>Friend:</strong> joins from their own PC using the host's public IP and port 7777; RLBot is only needed on the host.</li>
         </ul>
         <strong>Quick setup</strong>
         <ol>
-          <li>Start Rocket League from RLBot v5 GUI, start a match once, then quit back to the Rocket League lobby.</li>
-          <li>Create a Parsec room on the host PC and invite your friend to join it.</li>
-          <li>Your friend presses <strong>Start</strong> to join the local Rocket League lobby.</li>
-          <li>Start a new match from RLBot v5 GUI with your installed bots and human players, then have your friend join a team.</li>
+          <li>Install BakkesMod and Rocket Plugin on both PCs. Install RLBot v5 and your chosen bots on the host PC.</li>
+          <li>On the host router, forward Rocket Plugin port 7777 to the host PC. Share the public IP and port with your friend privately.</li>
+          <li>Host Rocket League from RLBot v5 GUI, start a match once, then quit back to the lobby. In Rocket Plugin, host a local match.</li>
+          <li>Your friend opens Rocket Plugin on their PC, enters the host's public IP and port 7777, and joins.</li>
+          <li>In RLBot v5 GUI, set Existing Match Behaviour to Continue And Spawn, add your local bots to the teams, and start the match. Both players join a team in Rocket League.</li>
         </ol>
-        <p class="note">This uses your local RLBot bot list. Choose the actual bots and match settings in RLBot v5 GUI; the rank, map, and lineup selectors on this page are only a preview.</p>
-        <a href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/#option-3-lan-splitscreen" target="_blank" rel="noreferrer">See the official RLBot split-screen guide</a>
+        <p class="note">This is a direct online connection between two PCs. The host loads bots from their own RLBot list; choose actual bots and match settings in RLBot v5 GUI. The rank, map, and lineup selectors on this page are only a preview. Port forwarding may not work if the host's internet provider uses CGNAT.</p>
+        <a href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/#option-2-lan-private-match" target="_blank" rel="noreferrer">See the official RLBot private-match guide</a>
       </div>
       <div class="row">
         <div>
@@ -193,11 +194,11 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
         <div class="stat"><b id="multiArenaStat">DFH Stadium</b><small>arena</small></div>
         <div class="stat"><b id="multiUserStat">Player</b><small>your username</small></div>
       </div>
-      <a class="download-link" id="multiStart" href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/#option-3-lan-splitscreen" target="_blank" rel="noreferrer">Open the RLBot split-screen guide</a>
-      <div class="status" id="multiStatus" aria-live="polite">Invite your friend through Parsec, then start the live match with your local bots in RLBot v5 GUI.</div>
+      <a class="download-link" id="multiStart" href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/#option-2-lan-private-match" target="_blank" rel="noreferrer">Open the RLBot private-match guide</a>
+      <div class="status" id="multiStatus" aria-live="polite">Host with your local bots, then let your friend join your public IP through Rocket Plugin on their own PC.</div>
     </aside>
   </div>
-  <div class="foot"><strong>Username search is still being built.</strong> Invite your friend through Parsec. This streams your local Rocket League session; it does not create an online RocketHost lobby.</div>
+  <div class="foot"><strong>Username search is still being built.</strong> This direct connection needs port 7777 forwarded on the host router. Share the host's public IP only with the friend joining the match.</div>
 </section>
 <section class="card creator" aria-labelledby="creatorTitle">
   <h2 id="creatorTitle">Creator</h2>
@@ -212,7 +213,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
 <footer class="foot">
   <strong>Required to run:</strong> <span id="requiredText">Windows, Rocket League for PC, Python 3.11 or newer, RLBot v5, and the RL COACH AI Windows app. Start it with the included Windows launcher.</span>
   <span id="singleRequiredLinks"><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Get Python</a> · <a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a></span>
-  <span id="multiRequiredLinks" hidden><a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a> · <a href="https://parsec.app/downloads" target="_blank" rel="noreferrer">Get Parsec</a> · <a href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/#option-3-lan-splitscreen" target="_blank" rel="noreferrer">RLBot split-screen guide</a></span>
+  <span id="multiRequiredLinks" hidden><a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a> · <a href="https://www.bakkesmod.com/" target="_blank" rel="noreferrer">Get BakkesMod</a> · <a href="https://modifyapp.com/rocket-league/plugins/qtkcg8wk-rocket-plugin" target="_blank" rel="noreferrer">Get Rocket Plugin</a> · <a href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/#option-2-lan-private-match" target="_blank" rel="noreferrer">RLBot private-match guide</a></span>
 </footer>
 </main>
 <script>
@@ -362,7 +363,7 @@ function showScreen(screen){
   singleRequiredLinks.hidden=multiplayer;
   multiRequiredLinks.hidden=!multiplayer;
   requiredText.textContent=multiplayer
-    ?'Everyone needs Parsec and Rocket League for PC. The host needs Windows, RLBot v5 GUI, and the local bots they want to use. The friend joins the host PC session through Parsec and does not need RLBot.'
+    ?'Both players need Rocket League for PC, BakkesMod, and Rocket Plugin. The host also needs RLBot v5 GUI, their local bots, and router port 7777 forwarded. The friend joins from their own PC using the host public IP; no VPN is needed.'
     :'Windows, Rocket League for PC, Python 3.11 or newer, RLBot v5, and the RL COACH AI Windows app. Start it with the included Windows launcher.';
 }
 singleTab.addEventListener('click',()=>showScreen('single'));
