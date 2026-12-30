@@ -155,6 +155,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
           <li>Friends join the host's LAN match through Rocket Plugin.</li>
           <li>After everyone is in the match, the host opens RL COACH AI and clicks “Load bots into open match”.</li>
         </ol>
+        <p class="note">Compatibility note: BakkesMod may not support current Rocket League versions, and Rocket Plugin depends on BakkesMod. Check compatibility before setting up multiplayer.</p>
         <a href="https://wiki.rlbot.org/v5/miscellaneous/lan-setup/" target="_blank" rel="noreferrer">See the official RLBot LAN guide</a>
       </div>
       <div class="row">
@@ -208,7 +209,9 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
   </div>
 </section>
 <footer class="foot">
-  <strong>Required to run:</strong> <span id="requiredText">Windows, Rocket League for PC, Python 3.11 or newer, RLBot v5, and the RL COACH AI Windows app. Start it with the included Windows launcher.</span> <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Get Python</a> · <a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a>
+  <strong>Required to run:</strong> <span id="requiredText">Windows, Rocket League for PC, Python 3.11 or newer, RLBot v5, and the RL COACH AI Windows app. Start it with the included Windows launcher.</span>
+  <span id="singleRequiredLinks"><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Get Python</a> · <a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a></span>
+  <span id="multiRequiredLinks" hidden><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Get Python</a> · <a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a> · <a href="https://www.radmin-vpn.com/" target="_blank" rel="noreferrer">Get Radmin VPN</a> · <a href="https://bakkesmod.com/download" target="_blank" rel="noreferrer">Get BakkesMod</a> · <a href="https://bakkesplugins.com/plugins/view/26" target="_blank" rel="noreferrer">Get Rocket Plugin</a></span>
 </footer>
 </main>
 <script>
@@ -345,6 +348,8 @@ const multiTab=document.querySelector('#multiTab');
 const singlePanel=document.querySelector('#singlePanel');
 const multiplayerPanel=document.querySelector('#multiplayerPanel');
 const requiredText=document.querySelector('#requiredText');
+const singleRequiredLinks=document.querySelector('#singleRequiredLinks');
+const multiRequiredLinks=document.querySelector('#multiRequiredLinks');
 function showScreen(screen){
   const multiplayer=screen==='multiplayer';
   singlePanel.hidden=multiplayer;
@@ -353,6 +358,8 @@ function showScreen(screen){
   multiTab.classList.toggle('active',multiplayer);
   singleTab.setAttribute('aria-pressed',String(!multiplayer));
   multiTab.setAttribute('aria-pressed',String(multiplayer));
+  singleRequiredLinks.hidden=multiplayer;
+  multiRequiredLinks.hidden=!multiplayer;
   requiredText.textContent=multiplayer
     ?'Everyone needs Windows, Rocket League for PC, Radmin VPN, BakkesMod, and Rocket Plugin. The host also needs Python 3.11 or newer, RLBot v5, the RL COACH AI Windows app, and its included launcher. Friends do not need RLBot or the RL COACH AI app.'
     :'Windows, Rocket League for PC, Python 3.11 or newer, RLBot v5, and the RL COACH AI Windows app. Start it with the included Windows launcher.';
