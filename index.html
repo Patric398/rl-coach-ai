@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RL CHOACH AI</title>
+<title>RL COACH AI</title>
 <style>
 :root{color-scheme:dark;--bg:#090e1b;--panel:#121c30;--line:#293a58;--muted:#a9b5ca;--cyan:#68e0ee;--white:#f4f7ff;--blue:#426dff}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
 <body>
 <main class="wrap">
 <header class="top">
-  <div class="brand">RL <span>CHOACH AI</span></div>
+  <div class="brand">RL <span>COACH AI</span></div>
   <div class="pill">LOCAL WINDOWS APP</div>
 </header>
 <p class="eyebrow">Offline training</p>
@@ -103,7 +103,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
       <div class="stat"><b id="gapStat">+0</b><small>ranks above you</small></div>
     </div>
     <button id="start" type="button">Start match</button>
-    <a class="download-link" href="RL-CHOACH-AI-Windows.zip" download>Download the Windows app (.zip)</a>
+    <a class="download-link" href="RL-COACH-AI-Windows.zip" download>Download the Windows app (.zip)</a>
     <button class="secondary" id="save" type="button" style="width:100%;margin-top:8px">Save match settings (.json)</button>
     <div class="buttons">
       <button class="secondary" id="win" type="button">Record a win</button>
@@ -207,21 +207,21 @@ async function loadArenas(){
 function currentConfig(){
   const p=Math.max(0,idx(player));
   const b=Math.max(0,Math.min(ranks.length-1,difficulty.value==='adaptive'?p+adaptiveOffset:idx(bot)));
-  return {app:'RL CHOACH AI',mode,playerRank:player.value,botRank:ranks[b],botRankIndex:b,map:arena.value,difficultyMode:difficulty.value,launcher:document.querySelector('#launcher').value,adaptive:{enabled:difficulty.value==='adaptive',offset:adaptiveOffset,wins,losses}};
+  return {app:'RL COACH AI',mode,playerRank:player.value,botRank:ranks[b],botRankIndex:b,map:arena.value,difficultyMode:difficulty.value,launcher:document.querySelector('#launcher').value,adaptive:{enabled:difficulty.value==='adaptive',offset:adaptiveOffset,wins,losses}};
 }
 document.querySelector('#save').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(currentConfig(),null,2)],{type:'application/json'});
   const link=document.createElement('a');
   link.href=URL.createObjectURL(blob);
-  link.download='rl-choach-ai-match.json';
+  link.download='rl-coach-ai-match.json';
   link.click();
   URL.revokeObjectURL(link.href);
-  document.querySelector('#status').textContent='Match settings saved to rl-choach-ai-match.json.';
+  document.querySelector('#status').textContent='Match settings saved to rl-coach-ai-match.json.';
 });
 document.querySelector('#start').addEventListener('click',async()=>{
   const start=document.querySelector('#start');
   const status=document.querySelector('#status');
-  if(!isLocalApp){status.textContent='To start Rocket League, install and open the RL CHOACH AI Windows launcher on this PC.';return;}
+  if(!isLocalApp){status.textContent='To start Rocket League, install and open the RL COACH AI Windows launcher on this PC.';return;}
   start.disabled=true;
   status.textContent='Starting RLBot and Rocket League…';
   try{
