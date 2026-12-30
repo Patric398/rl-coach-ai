@@ -208,7 +208,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
   </div>
 </section>
 <footer class="foot">
-  <strong>Required to run:</strong> Windows, Rocket League for PC, Python 3.11 or newer, and RLBot v5. Then launch the app with the included Windows launcher. <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Get Python</a> · <a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a>
+  <strong>Required to run:</strong> <span id="requiredText">Windows, Rocket League for PC, Python 3.11 or newer, RLBot v5, and the RL COACH AI Windows app. Start it with the included Windows launcher.</span> <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Get Python</a> · <a href="https://rlbot.org/" target="_blank" rel="noreferrer">Get RLBot v5</a>
 </footer>
 </main>
 <script>
@@ -344,6 +344,7 @@ const singleTab=document.querySelector('#singleTab');
 const multiTab=document.querySelector('#multiTab');
 const singlePanel=document.querySelector('#singlePanel');
 const multiplayerPanel=document.querySelector('#multiplayerPanel');
+const requiredText=document.querySelector('#requiredText');
 function showScreen(screen){
   const multiplayer=screen==='multiplayer';
   singlePanel.hidden=multiplayer;
@@ -352,6 +353,9 @@ function showScreen(screen){
   multiTab.classList.toggle('active',multiplayer);
   singleTab.setAttribute('aria-pressed',String(!multiplayer));
   multiTab.setAttribute('aria-pressed',String(multiplayer));
+  requiredText.textContent=multiplayer
+    ?'Everyone needs Windows, Rocket League for PC, Radmin VPN, BakkesMod, and Rocket Plugin. The host also needs Python 3.11 or newer, RLBot v5, the RL COACH AI Windows app, and its included launcher. Friends do not need RLBot or the RL COACH AI app.'
+    :'Windows, Rocket League for PC, Python 3.11 or newer, RLBot v5, and the RL COACH AI Windows app. Start it with the included Windows launcher.';
 }
 singleTab.addEventListener('click',()=>showScreen('single'));
 multiTab.addEventListener('click',()=>showScreen('multiplayer'));
