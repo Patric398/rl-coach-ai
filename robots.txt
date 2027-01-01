@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://patric398.github.io/rl-coach-ai/sitemap.xml
