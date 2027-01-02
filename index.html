@@ -23,6 +23,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#1d3
 .wrap{width:min(1040px,calc(100% - 32px));margin:34px auto 28px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:32px}
 .install-cta{display:block;padding:10px 15px;border-radius:10px;background:linear-gradient(105deg,#426dff,#28b8cf);color:#06111b;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap}.install-cta:hover{filter:brightness(1.09)}
+.install-cta[hidden],.app-badge[hidden]{display:none}
+.app-badge{font-size:10px;letter-spacing:.1em;font-weight:850;color:#bcecf6;border:1px solid #33516d;background:#11243a;border-radius:20px;padding:5px 9px;white-space:nowrap}
 .brand-lockup{display:flex;align-items:center;gap:11px}.brand-icon{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 5px 13px #03bddd55)}
 .brand{font-weight:900;letter-spacing:.045em;font-size:19px}.brand span{color:var(--cyan)}
 .screen-tabs{display:flex;gap:8px;padding:5px;border:1px solid #293a58;border-radius:13px;background:#0b1322}
@@ -75,12 +77,12 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
 <body>
 <main class="wrap">
 <header class="top">
-  <div class="brand-lockup"><img class="brand-icon" src="app-icon.png" alt=""><div class="brand">RL <span>COACH AI</span></div></div>
+  <div class="brand-lockup"><img class="brand-icon" src="app-icon.png" alt=""><div class="brand">RL <span>COACH AI</span></div><span class="app-badge" id="appBadge" hidden>LOCAL APP</span></div>
   <nav class="screen-tabs" aria-label="Game mode">
     <button class="screen-tab active" id="singleTab" type="button" aria-pressed="true">Single Player</button>
     <button class="screen-tab beta-tab" id="multiTab" type="button" aria-pressed="false"><span class="beta-label">BETA</span>Multiplayer</button>
   </nav>
-  <a class="install-cta" href="https://patric398.github.io/rl-coach-ai/RL-COACH-AI-Setup.exe">Install for Windows</a>
+  <a class="install-cta" id="installCta" href="https://patric398.github.io/rl-coach-ai/RL-COACH-AI-Setup.exe">Install for Windows</a>
 </header>
 <section class="screen" id="singlePanel">
 <p class="eyebrow">Offline training</p>
@@ -241,6 +243,8 @@ const difficulty=document.querySelector('#difficulty');
 const arena=document.querySelector('#arena');
 const fallbackArenas=[{"id":"AquaDome","name":"AquaDome"},{"id":"AquaDome_Shallows","name":"AquaDome (Shallows)"},{"id":"BeckwithPark","name":"Beckwith Park"},{"id":"BeckwithPark_Midnight","name":"Beckwith Park (Midnight)"},{"id":"BeckwithPark_Snowy","name":"Beckwith Park (Snowy)"},{"id":"BeckwithPark_Stormy","name":"Beckwith Park (Stormy)"},{"id":"BoostfieldMall","name":"Boostfield Mall"},{"id":"ChampionsField","name":"Champions Field"},{"id":"ChampionsField_Day","name":"Champions Field (Day)"},{"id":"DeadeyeCanyon","name":"Deadeye Canyon"},{"id":"DeadeyeCanyon_Oasis","name":"Deadeye Canyon (Oasis)"},{"id":"DFHStadium","name":"DFH Stadium"},{"id":"DFHStadium_Anniversary","name":"DFH Stadium (Anniversary)"},{"id":"DFHStadium_Circuit","name":"DFH Stadium (Circuit)"},{"id":"DFHStadium_Day","name":"DFH Stadium (Day)"},{"id":"DFHStadium_Snowy","name":"DFH Stadium (Snowy)"},{"id":"DFHStadium_Stormy","name":"DFH Stadium (Stormy)"},{"id":"DriftWoods","name":"Drift Woods"},{"id":"DriftWoods_Night","name":"Drift Woods (Night)"},{"id":"EstadioVida_Dusk","name":"Estadio Vida (Dusk)"},{"id":"Farmstead","name":"Farmstead"},{"id":"Farmstead_Night","name":"Farmstead (Night)"},{"id":"Farmstead_Pitched","name":"Farmstead (Pitched)"},{"id":"ForbiddenTemple","name":"Forbidden Temple"},{"id":"ForbiddenTemple_Day","name":"Forbidden Temple (Day)"},{"id":"ForbiddenTemple_FireAndIce","name":"Forbidden Temple (Fire and Ice)"},{"id":"FuturaGarden","name":"Futura Garden"},{"id":"Mannfield","name":"Mannfield"},{"id":"Mannfield_Dusk","name":"Mannfield (Dusk)"},{"id":"Mannfield_Night","name":"Mannfield (Night)"},{"id":"Mannfield_Snowy","name":"Mannfield (Snowy)"},{"id":"Mannfield_Stormy","name":"Mannfield (Stormy)"},{"id":"NeoTokyo","name":"Neo Tokyo"},{"id":"Neotokyo_Arcade","name":"Neo Tokyo (Arcade)"},{"id":"NeoTokyo_Comic","name":"Neo Tokyo (Comic)"},{"id":"Neotokyo_Hacked","name":"Neo Tokyo (Hacked)"},{"id":"NeonFields","name":"NeonFields"},{"id":"ParcDeParis","name":"Parc de Paris"},{"id":"RivalsArena","name":"RivalsArena"},{"id":"SaltyShores","name":"Salty Shores"},{"id":"SaltyShores_Night","name":"Salty Shores (Night)"},{"id":"SaltyShores_SaltyFest","name":"Salty Shores (Salty Fest)"},{"id":"SovereignHeights","name":"Sovereign Heights"},{"id":"StarbaseArc","name":"Starbase ARC"},{"id":"StarbaseArc_Aftermath","name":"Starbase ARC (Aftermath)"},{"id":"UrbanCentral","name":"Urban Central"},{"id":"UrbanCentral_Dawn","name":"Urban Central (Dawn)"},{"id":"UrbanCentral_Night","name":"Urban Central (Night)"},{"id":"UtopiaColiseum","name":"Utopia Coliseum"},{"id":"UtopiaColiseum_Dusk","name":"Utopia Coliseum (Dusk)"},{"id":"UtopiaColiseum_Gilded","name":"Utopia Coliseum (Gilded)"},{"id":"UtopiaColiseum_Snowy","name":"Utopia Coliseum (Snowy)"},{"id":"Wasteland","name":"Wasteland"},{"id":"Wasteland_Night","name":"Wasteland (Night)"},{"id":"Wasteland_Pitched","name":"Wasteland (Pitched)"}];
 const isLocalApp=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&location.port==='8767';
+document.querySelector('#appBadge').hidden=!isLocalApp;
+document.querySelector('#installCta').hidden=isLocalApp;
 let mode='1v1';
 let adaptiveOffset=Number(localStorage.getItem('rlcoach_offset')||1);
 let wins=Number(localStorage.getItem('rlcoach_wins')||0);
@@ -308,7 +312,7 @@ async function loadArenas(){
   for(const item of maps)arena.add(new Option(item.name,item.id));
   arena.value=maps.some(item=>item.id===previous)?previous:'DFHStadium';
   document.querySelector('#arenaNote').textContent=connected?maps.length+' standard Soccar arenas available.':maps.length+' arenas listed. Launch the Windows app to start a match.';
-  if(!isLocalApp)document.querySelector('#status').textContent='This is the public preview. Install the RL COACH AI Windows app, then open it from the Start menu or desktop shortcut to start the local match page.';
+  if(!isLocalApp)document.querySelector('#status').textContent='This is the public preview. Install the RL COACH AI Windows app to open its local desktop window and start Rocket League on this PC.';
   update();
 }
 function currentConfig(){
@@ -328,7 +332,7 @@ document.querySelector('#save').addEventListener('click',()=>{
 document.querySelector('#start').addEventListener('click',async()=>{
   const start=document.querySelector('#start');
   const status=document.querySelector('#status');
-  if(!isLocalApp){status.textContent='This is the public preview. Install the RL COACH AI Windows app, then open it from the Start menu or desktop shortcut to start the local match page.';return;}
+  if(!isLocalApp){status.textContent='This is the public preview. Install the RL COACH AI Windows app to open its local desktop window and start Rocket League on this PC.';return;}
   start.disabled=true;
   status.textContent='Starting RLBot and Rocket League…';
   try{
