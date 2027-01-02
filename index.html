@@ -125,7 +125,8 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
       <div class="stat"><b id="gapStat">+0</b><small>ranks above you</small></div>
     </div>
     <button id="start" type="button">Start match</button>
-    <a class="download-link" href="https://patric398.github.io/rl-coach-ai/RL-COACH-AI-Windows.zip">Download the Windows app (.zip)</a>
+    <a class="download-link" href="https://patric398.github.io/rl-coach-ai/RL-COACH-AI-Setup.exe">Install RL COACH AI for Windows (.exe)</a>
+    <a class="download-link" href="https://patric398.github.io/rl-coach-ai/RL-COACH-AI-Windows.zip">Download the portable Windows ZIP</a>
     <button class="secondary" id="save" type="button" style="width:100%;margin-top:8px">Save match settings (.json)</button>
     <div class="buttons">
       <button class="secondary" id="win" type="button">Record a win</button>
@@ -303,7 +304,7 @@ async function loadArenas(){
   for(const item of maps)arena.add(new Option(item.name,item.id));
   arena.value=maps.some(item=>item.id===previous)?previous:'DFHStadium';
   document.querySelector('#arenaNote').textContent=connected?maps.length+' standard Soccar arenas available.':maps.length+' arenas listed. Launch the Windows app to start a match.';
-  if(!isLocalApp)document.querySelector('#status').textContent='This is the public preview. To start Rocket League, extract the Windows app and open “Start RL COACH AI.bat”. The launcher opens the local match page on this PC.';
+  if(!isLocalApp)document.querySelector('#status').textContent='This is the public preview. Install the RL COACH AI Windows app, then open it from the Start menu or desktop shortcut to start the local match page.';
   update();
 }
 function currentConfig(){
@@ -323,7 +324,7 @@ document.querySelector('#save').addEventListener('click',()=>{
 document.querySelector('#start').addEventListener('click',async()=>{
   const start=document.querySelector('#start');
   const status=document.querySelector('#status');
-  if(!isLocalApp){status.textContent='This is the public preview. Extract the Windows app and open “Start RL COACH AI.bat”. Use the local page opened by the launcher to start Rocket League.';return;}
+  if(!isLocalApp){status.textContent='This is the public preview. Install the RL COACH AI Windows app, then open it from the Start menu or desktop shortcut to start the local match page.';return;}
   start.disabled=true;
   status.textContent='Starting RLBot and Rocket League…';
   try{
