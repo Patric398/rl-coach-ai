@@ -24,6 +24,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#1d3
 .brand{font-weight:900;letter-spacing:.045em;font-size:19px}.brand span{color:var(--cyan)}
 .screen-tabs{display:flex;gap:8px;padding:5px;border:1px solid #293a58;border-radius:13px;background:#0b1322}
 .screen-tab{padding:9px 16px;color:#aab8cf;background:transparent;border:1px solid transparent}
+.screen-tab.beta-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15}.beta-label{font-size:9px;letter-spacing:.14em;color:var(--cyan);font-weight:850}
 .screen-tab.active{background:#1b3150;border-color:#3a577b;color:#f4f7ff}
 .screen[hidden]{display:none}
 .pill{font-size:11px;letter-spacing:.08em;border:1px solid #33516d;background:#11243a;border-radius:20px;padding:6px 12px;color:#bcecf6}
@@ -74,7 +75,7 @@ button.secondary{color:#dce7f8;background:#1a2941;border:1px solid #344765}
   <div class="brand">RL <span>COACH AI</span></div>
   <nav class="screen-tabs" aria-label="Game mode">
     <button class="screen-tab active" id="singleTab" type="button" aria-pressed="true">Single Player</button>
-    <button class="screen-tab" id="multiTab" type="button" aria-pressed="false">Multiplayer</button>
+    <button class="screen-tab beta-tab" id="multiTab" type="button" aria-pressed="false"><span class="beta-label">BETA</span>Multiplayer</button>
   </nav>
 </header>
 <section class="screen" id="singlePanel">
